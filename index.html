@@ -118,40 +118,37 @@
 
   /* 条款 */
   .rule {
-    margin-bottom: 5%;
-  }
-  .rule-head {
+    margin-bottom: 4.5%;
     display: flex;
-    align-items: baseline;
-    gap: 3%;
-    margin-bottom: 2%;
+    gap: 4%;
+    align-items: flex-start;
   }
   .rule-num {
     font-family: 'JetBrains Mono', 'SF Mono', monospace;
-    font-size: calc(var(--w) * 0.026);
-    font-weight: 600;
+    font-size: calc(var(--w) * 0.03);
+    font-weight: 700;
     color: var(--text-tertiary);
     letter-spacing: 0.02em;
     flex-shrink: 0;
+    padding-top: 1px;
+    min-width: calc(var(--w) * 0.07);
   }
-  .rule-title {
-    font-size: calc(var(--w) * 0.032);
-    font-weight: 700;
-    color: var(--text);
-    letter-spacing: -0.01em;
+  .rule-body {
+    flex: 1;
+    min-width: 0;
   }
   .rule-text {
-    font-size: calc(var(--w) * 0.028);
-    line-height: 1.7;
+    font-size: calc(var(--w) * 0.03);
+    line-height: 1.65;
     color: #374151;
   }
   .rule-text .warn {
     background: var(--bg-warn);
     color: var(--text-warn);
-    font-weight: 600;
+    font-weight: 700;
     padding: 2px 6px;
     border-radius: 3px;
-    font-size: calc(var(--w) * 0.027);
+    font-size: calc(var(--w) * 0.029);
   }
 
   /* 红色警告款 */
@@ -163,12 +160,9 @@
     background: var(--bg-danger);
     border-radius: 6px;
     padding: 4% 5%;
-    margin: 5% -2%;
+    margin: 4% -2%;
   }
   .rule.danger .rule-num {
-    color: var(--text-danger);
-  }
-  .rule.danger .rule-title {
     color: var(--text-danger);
   }
   .rule.danger .rule-text {
@@ -181,7 +175,7 @@
     border: 1px solid var(--border);
     border-radius: 6px;
     padding: 4% 5%;
-    margin-top: 2%;
+    margin-top: 1%;
   }
   .rule.final .rule-num {
     color: var(--text-secondary);
@@ -371,19 +365,17 @@
   </div>
 
   <div class="rule">
-    <div class="rule-head">
-      <span class="rule-num">01 /</span>
-      <span class="rule-title">弹性工作制</span>
+    <span class="rule-num">01</span>
+    <div class="rule-body">
+      <div class="rule-text">本公司实行绝对的弹性工作制，不强制打卡。每天只要做完手头任务，您随时可以下班。</div>
     </div>
-    <div class="rule-text">本公司实行绝对的弹性工作制，不强制打卡。每天只要做完手头任务，您随时可以下班。</div>
   </div>
 
   <div class="rule">
-    <div class="rule-head">
-      <span class="rule-num">02 /</span>
-      <span class="rule-title">下班礼仪</span>
+    <span class="rule-num">02</span>
+    <div class="rule-body">
+      <div class="rule-text">每天傍晚 18:00 后，请密切留意周围工位的屏幕反光。如果周围同事的键盘仍在响，请绝对不要成为第一个合上电脑起身的人。哪怕您的任务在下午两点就已经做完了，建议打开一份旧 PPT 反复调整字号，直到有人开始收拾背包。</div>
     </div>
-    <div class="rule-text">每天傍晚 18:00 后，请密切留意周围工位的屏幕反光。如果周围同事的键盘仍在响，请绝对不要成为第一个合上电脑起身的人。哪怕您的任务在下午两点就已经做完了，建议打开一份旧 PPT 反复调整字号，直到有人开始收拾背包。</div>
   </div>
 
   <div class="page-footer">
@@ -406,27 +398,24 @@
   </div>
 
   <div class="rule">
-    <div class="rule-head">
-      <span class="rule-num">03 /</span>
-      <span class="rule-title">AI 提效规范</span>
+    <span class="rule-num">03</span>
+    <div class="rule-body">
+      <div class="rule-text">公司已全面普及 AI 提效，原本需要三天的任务，现在一律规定两小时内交付。如果您发现 AI 生成的结果根本没法用（包括但不限于代码跑不通、方案胡言乱语、数据全是幻觉），请不要向老板反映，也不要在群里质疑工具的能力。请自己熬夜手工改完，并在周报里如实写上："借助 AI，实现个人提效十倍。"</div>
     </div>
-    <div class="rule-text">公司已全面普及 AI 提效，原本需要三天的任务，现在一律规定两小时内交付。如果您发现 AI 生成的结果根本没法用（包括但不限于代码跑不通、方案胡言乱语、数据全是幻觉），请不要向老板反映，也不要在群里质疑工具的能力。请自己熬夜手工改完，并在周报里如实写上："借助 AI，实现个人提效十倍。"</div>
   </div>
 
   <div class="rule">
-    <div class="rule-head">
-      <span class="rule-num">04 /</span>
-      <span class="rule-title">产品演示注意事项</span>
+    <span class="rule-num">04</span>
+    <div class="rule-body">
+      <div class="rule-text">本公司核心产品为全自动智能体，不存在任何人工干预。在演示时，如果发现响应延迟超过两分钟，且屏幕底部闪过"正在为您转接客服"的字样，请立刻按 F5 刷新，顺便镇定地向投资人解释："这是我们特有的 CoT 慢思考机制。"</div>
     </div>
-    <div class="rule-text">本公司核心产品为全自动智能体，不存在任何人工干预。在演示时，如果发现响应延迟超过两分钟，且屏幕底部闪过"正在为您转接客服"的字样，请立刻按 F5 刷新，顺便镇定地向投资人解释："这是我们特有的 CoT 慢思考机制。"</div>
   </div>
 
   <div class="rule danger">
-    <div class="rule-head">
-      <span class="rule-num">05 /</span>
-      <span class="rule-title">电梯安全守则</span>
+    <span class="rule-num">05</span>
+    <div class="rule-body">
+      <div class="rule-text"><span class="warn">切记：本写字楼没有 B1 层。</span> 如果您晚上坐电梯下楼时，发现电梯意外停在了 B1，且铁门后有三十个人在通宵敲键盘，不要与他们对视，不要询问工号，他们不是本公司员工。</div>
     </div>
-    <div class="rule-text"><span class="warn">切记：本写字楼没有 B1 层。</span> 如果您晚上坐电梯下楼时，发现电梯意外停在了 B1，且铁门后有三十个人在通宵敲键盘，不要与他们对视，不要询问工号，他们不是本公司员工。</div>
   </div>
 
   <div class="page-footer">
@@ -449,19 +438,17 @@
   </div>
 
   <div class="rule">
-    <div class="rule-head">
-      <span class="rule-num">06 /</span>
-      <span class="rule-title">团队规模口径</span>
+    <span class="rule-num">06</span>
+    <div class="rule-body">
+      <div class="rule-text">老板对外讲 PPT 时，会明确提到公司拥有"五十名来自顶尖大厂的资深算法专家"。如果您平时在公司群里点外卖凑满减，发现全公司活人加起来只能凑出四个（含两名大三实习生），请无条件以 PPT 上的数字为准。千万不要试图重新数一遍工位，多出来的那四十六个人，您最好别看见。</div>
     </div>
-    <div class="rule-text">老板对外讲 PPT 时，会明确提到公司拥有"五十名来自顶尖大厂的资深算法专家"。如果您平时在公司群里点外卖凑满减，发现全公司活人加起来只能凑出四个（含两名大三实习生），请无条件以 PPT 上的数字为准。千万不要试图重新数一遍工位，多出来的那四十六个人，您最好别看见。</div>
   </div>
 
   <div class="rule final">
-    <div class="rule-head">
-      <span class="rule-num">APP /</span>
-      <span class="rule-title">补充条款 · 关于一致性</span>
+    <span class="rule-num">附</span>
+    <div class="rule-body">
+      <div class="rule-text">第一条与第二条不存在任何矛盾。如果您觉得它们互相矛盾，说明您还不够自驱，尚未理解创业公司的拼搏精神。请重新阅读第三条，并主动留下来加班以消除杂念。</div>
     </div>
-    <div class="rule-text">第一条与第二条不存在任何矛盾。如果您觉得它们互相矛盾，说明您还不够自驱，尚未理解创业公司的拼搏精神。请重新阅读第三条，并主动留下来加班以消除杂念。</div>
   </div>
 
   <div class="appendix">
