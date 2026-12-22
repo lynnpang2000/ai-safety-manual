@@ -151,22 +151,16 @@
     font-size: calc(var(--w) * 0.029);
   }
 
-  /* 红色警告款 */
+  /* 红色警告款（只保留文字红色，不加背景） */
   .rule.danger .rule-text .warn {
-    background: var(--bg-danger);
+    background: #FDE2E2;
     color: var(--text-danger);
-  }
-  .rule.danger {
-    background: var(--bg-danger);
-    border-radius: 6px;
-    padding: 4% 5%;
-    margin: 4% -2%;
   }
   .rule.danger .rule-num {
     color: var(--text-danger);
   }
   .rule.danger .rule-text {
-    color: #7F1D1D;
+    color: #374151;
   }
 
   /* 补充条款 */
@@ -183,12 +177,13 @@
 
   /* 附则 */
   .appendix {
-    margin-top: auto;
+    margin-top: 4%;
     padding-top: 4%;
+    padding-bottom: 12%;
     border-top: 1px solid var(--border-light);
     font-size: calc(var(--w) * 0.024);
     color: var(--text-tertiary);
-    line-height: 1.7;
+    line-height: 2;
   }
   .appendix strong {
     color: var(--text-secondary);
@@ -257,20 +252,20 @@
 
   .sticky-note {
     position: absolute;
-    top: 5%;
+    top: -8%;
     right: 6%;
-    width: 75%;
+    width: 80%;
     background: #FFF4B8;
     background-image:
       radial-gradient(circle at 85% 90%, rgba(0,0,0,0.04) 0%, transparent 40%);
-    padding: 7% 7% 9% 7%;
+    padding: 8% 7% 9% 7%;
     transform: rotate(3deg);
     box-shadow:
       0 6px 12px rgba(0,0,0,0.1),
       0 20px 40px rgba(0,0,0,0.08);
     font-family: 'Noto Sans SC', 'KaiTi', '楷体', -apple-system, sans-serif;
     color: #5C4A1A;
-    line-height: 1.75;
+    line-height: 1.7;
   }
 
   /* 卷边 */
@@ -484,7 +479,6 @@
   <div class="sticky-area">
     <div class="sticky-note">
       <div class="sticky-tape"></div>
-      <div class="sticky-label">【贴在最后一页背面】</div>
       <div class="sticky-body">
         <p>如果某天上午，你在全员大群里看到"公司即将完成新一轮融资、大家期权马上翻倍"的喜报，同一天下午又收到财务私信"因系统升级，本月工资延迟三天发放"：</p>
         <p><span class="highlight">不要信大群通知，去信那条私信。</span></p>
