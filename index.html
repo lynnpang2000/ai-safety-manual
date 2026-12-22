@@ -4,9 +4,32 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI 初创公司员工安全守则</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=ZCOOL+KuaiLe&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --notion-bg: #F7F7F5;
+    --notion-text: #37352F;
+    --notion-text-light: #787774;
+    --notion-text-lighter: #9B9A97;
+    --notion-border: #E9E9E7;
+    --notion-callout-bg: #F1F1EF;
+    --notion-callout-border: #E9E9E7;
+    --notion-yellow-bg: #F1EFE6;
+    --notion-yellow-border: #E6E3D3;
+    --notion-red-bg: #FBE4E4;
+    --notion-red: #E03E3E;
+    --notion-red-dark: #C42B2B;
+    --notion-blue-bg: #E7F3F8;
+    --notion-blue: #0F7B6C;
+    --notion-green: #0F7B6C;
+    --notion-comment-bg: #FFF8E5;
+    --dark-bg: #191919;
+    --dark-card: #2A2A2A;
+    --dark-text: #E0E0E0;
+    --dark-text-light: #888;
+  }
 
   body {
     background: #1a1a1a;
@@ -15,11 +38,10 @@
     flex-direction: column;
     align-items: center;
     padding: 30px 15px;
-    font-family: 'Noto Serif SC', 'SimSun', '宋体', serif;
+    font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
     gap: 30px;
   }
 
-  /* ---------- 通用卡片容器 ---------- */
   .card {
     width: 100%;
     max-width: 480px;
@@ -28,282 +50,328 @@
     overflow: hidden;
   }
 
-  /* ---------- 第1-3张：打印手册风 ---------- */
-  .manual {
-    background: #f3ede0;
-    /* 纸张底色：泛黄米白 */
-    background-image:
-      /* 折痕阴影 */
-      linear-gradient(90deg,
-        rgba(0,0,0,0.06) 0%,
-        transparent 8%,
-        transparent 92%,
-        rgba(0,0,0,0.04) 100%
-      ),
-      linear-gradient(180deg,
-        rgba(0,0,0,0.04) 0%,
-        transparent 5%,
-        transparent 95%,
-        rgba(0,0,0,0.05) 100%
-      ),
-      /* 纸纹噪点 */
-      radial-gradient(circle at 20% 30%, rgba(120, 100, 70, 0.08) 0%, transparent 50%),
-      radial-gradient(circle at 80% 70%, rgba(100, 80, 50, 0.06) 0%, transparent 40%),
-      radial-gradient(circle at 50% 50%, rgba(150, 130, 100, 0.04) 0%, transparent 60%);
-    color: #2a2a2a;
-    padding: 9% 8% 7% 8%;
+  /* ============================================================
+     第1-3张：Notion / 飞书文档风
+     ============================================================ */
+  .notion-page {
+    background: var(--notion-bg);
+    color: var(--notion-text);
+    padding: 8% 7% 7% 7%;
     display: flex;
     flex-direction: column;
   }
 
-  /* 纸纹噪点层 */
-  .manual::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
-    pointer-events: none;
-    z-index: 1;
+  /* 顶部工具栏 */
+  .notion-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6%;
+    padding-bottom: 4%;
+    border-bottom: 1px solid var(--notion-border);
+  }
+  .notion-toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: calc(var(--w) * 0.02);
+    color: var(--notion-text-light);
+  }
+  .notion-toolbar-left .breadcrumb-icon {
+    font-size: calc(var(--w) * 0.022);
+  }
+  .notion-badge {
+    background: var(--notion-red);
+    color: white;
+    font-size: calc(var(--w) * 0.018);
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 4px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
   }
 
-  .manual-content {
-    position: relative;
-    z-index: 2;
-    height: 100%;
+  /* Emoji 标题区 */
+  .notion-emoji {
+    font-size: calc(var(--w) * 0.1);
+    margin-bottom: 2%;
+    line-height: 1;
+  }
+  .notion-title {
+    font-size: calc(var(--w) * 0.062);
+    font-weight: 700;
+    color: var(--notion-text);
+    line-height: 1.3;
+    margin-bottom: 2%;
+    letter-spacing: -0.01em;
+  }
+  .notion-meta {
+    font-size: calc(var(--w) * 0.02);
+    color: var(--notion-text-lighter);
+    margin-bottom: 5%;
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .notion-meta .dot {
+    width: 3px;
+    height: 3px;
+    background: var(--notion-text-lighter);
+    border-radius: 50%;
   }
 
-  /* 红色印章 */
-  .stamp {
-    position: absolute;
-    top: 5%;
-    right: -2%;
-    width: 26%;
-    aspect-ratio: 1;
-    border: 3px solid #c0392b;
+  /* 欢迎语 */
+  .notion-intro {
+    font-size: calc(var(--w) * 0.027);
+    line-height: 1.75;
+    color: var(--notion-text);
+    margin-bottom: 5%;
+    padding-left: 3%;
+    border-left: 3px solid var(--notion-border);
+  }
+
+  /* 条款 Callout */
+  .rule {
+    margin-bottom: 4%;
+    background: var(--notion-callout-bg);
+    border-radius: 6px;
+    padding: 4% 4.5%;
     display: flex;
-    flex-direction: column;
+    gap: 3%;
+    align-items: flex-start;
+  }
+  .rule-icon {
+    font-size: calc(var(--w) * 0.032);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .rule-body {
+    flex: 1;
+    min-width: 0;
+  }
+  .rule-title {
+    font-size: calc(var(--w) * 0.027);
+    font-weight: 700;
+    color: var(--notion-text);
+    margin-bottom: 1.5%;
+  }
+  .rule-text {
+    font-size: calc(var(--w) * 0.024);
+    line-height: 1.75;
+    color: #4A4845;
+  }
+  .rule-text .warn {
+    background: #FDECC8;
+    color: #8B5C00;
+    font-weight: 600;
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+
+  /* 红色警告款（B1层那条单独突出） */
+  .rule.danger {
+    background: var(--notion-red-bg);
+    border: 1px solid #F5C6C6;
+  }
+  .rule.danger .rule-title {
+    color: var(--notion-red-dark);
+  }
+
+  /* 补充条款 */
+  .rule.final {
+    background: var(--notion-yellow-bg);
+    border: 1px dashed #D4C9A0;
+    margin-top: 2%;
+  }
+  .rule.final .rule-title {
+    color: #8B7000;
+  }
+
+  /* 底部分页 */
+  .notion-footer {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 4%;
+    border-top: 1px solid var(--notion-border);
+    font-size: calc(var(--w) * 0.019);
+    color: var(--notion-text-lighter);
+  }
+  .notion-footer .page-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .notion-footer .owner {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .owner-avatar {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    font-size: 10px;
+    display: flex;
     align-items: center;
     justify-content: center;
-    transform: rotate(-8deg);
-    color: #c0392b;
-    font-weight: 900;
-    text-align: center;
-    font-family: 'Noto Serif SC', 'SimHei', '黑体', sans-serif;
-    letter-spacing: 0.08em;
-    opacity: 0.75;
-    z-index: 5;
-  }
-  .stamp::before {
-    content: '';
-    position: absolute;
-    inset: 4px;
-    border: 1px solid #c0392b;
-    opacity: 0.5;
-  }
-  .stamp .stamp-top {
-    font-size: calc(var(--w) * 0.024);
-    margin-bottom: 4px;
-  }
-  .stamp .stamp-mid {
-    font-size: calc(var(--w) * 0.042);
-    font-weight: 900;
-    line-height: 1.1;
-  }
-  .stamp .stamp-bot {
-    font-size: calc(var(--w) * 0.02);
-    margin-top: 4px;
-    font-weight: 400;
+    font-weight: 600;
   }
 
-  /* 页码 */
-  .page-num {
-    position: absolute;
-    bottom: 4%;
-    right: 7%;
-    font-size: calc(var(--w) * 0.02);
-    color: #555;
-    font-family: 'Times New Roman', 'Noto Serif SC', serif;
-    font-style: italic;
-    z-index: 5;
-    opacity: 0.7;
-  }
-  .page-num-left {
-    position: absolute;
-    bottom: 4%;
-    left: 7%;
-    font-size: calc(var(--w) * 0.018);
-    color: #666;
-    font-family: 'Noto Serif SC', 'SimSun', serif;
-    z-index: 5;
-    opacity: 0.5;
+  /* ============================================================
+     第4张：深色文档 + 批注/评论风
+     ============================================================ */
+  .comment-page {
+    background: var(--dark-bg);
+    display: flex;
+    flex-direction: column;
+    padding: 0;
   }
 
-  /* 手册标题 */
-  .manual-title {
-    text-align: center;
-    font-size: calc(var(--w) * 0.065);
-    font-weight: 900;
-    color: #1a1a1a;
-    letter-spacing: 0.08em;
-    margin-bottom: 6%;
+  /* 上方暗掉的文档内容（暗示这是正常文档底部） */
+  .faded-doc {
+    flex: 1;
+    padding: 8% 7% 0 7%;
+    opacity: 0.2;
+    filter: blur(1px);
+    color: #888;
+    font-size: calc(var(--w) * 0.022);
+    line-height: 1.8;
+    overflow: hidden;
     position: relative;
-    padding-bottom: 4%;
-    font-family: 'Noto Serif SC', 'SimHei', '黑体', sans-serif;
   }
-  .manual-title::after {
+  .faded-doc::after {
     content: '';
     position: absolute;
     bottom: 0;
-    left: 20%;
-    right: 20%;
-    height: 2px;
+    left: 0;
+    right: 0;
+    height: 40%;
+    background: linear-gradient(transparent, var(--dark-bg));
+  }
+
+  /* 评论区 */
+  .comment-section {
+    padding: 5% 7% 8% 7%;
+    position: relative;
+  }
+  .comment-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 7%;
+    right: 7%;
+    height: 1px;
     background: #333;
   }
 
-  .welcome-text {
-    font-size: calc(var(--w) * 0.028);
-    line-height: 2;
-    color: #333;
-    margin-bottom: 6%;
-    text-indent: 2em;
+  .comment-label {
+    font-size: calc(var(--w) * 0.02);
+    color: #666;
+    margin-bottom: 4%;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .comment-label .icon {
+    font-size: calc(var(--w) * 0.022);
   }
 
-  /* 条款 */
-  .rule {
-    margin-bottom: 6%;
+  /* 便利贴式评论 */
+  .comment-card {
+    background: #FFF8E5;
+    border-radius: 8px;
+    padding: 6% 6%;
+    position: relative;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    transform: rotate(-0.5deg);
+    color: #5C4A1A;
+    font-family: 'Noto Sans SC', -apple-system, sans-serif;
   }
-  .rule-num {
-    font-size: calc(var(--w) * 0.03);
-    font-weight: 900;
-    color: #1a1a1a;
-    margin-bottom: 1.5%;
-    font-family: 'Noto Serif SC', 'SimHei', '黑体', sans-serif;
-  }
-  .rule-text {
-    font-size: calc(var(--w) * 0.027);
-    line-height: 1.95;
-    color: #2a2a2a;
-    text-indent: 2em;
-  }
-  .rule-text .warn {
-    color: #a93226;
-    font-weight: 700;
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 3px;
+  .comment-card::before {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: 20px;
+    width: 40px;
+    height: 6px;
+    background: rgba(255, 200, 50, 0.6);
+    border-radius: 3px;
   }
 
-  /* 最后一条特别款 */
-  .rule-final {
-    margin-top: 4%;
-    padding: 4% 5%;
-    border: 1px dashed #888;
-    background: rgba(0,0,0,0.02);
+  .comment-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 4%;
+    padding-bottom: 3%;
+    border-bottom: 1px solid rgba(92, 74, 26, 0.1);
   }
-  .rule-final .rule-text {
-    text-indent: 0;
-    font-size: calc(var(--w) * 0.025);
-    line-height: 1.9;
-  }
-
-  /* ---------- 第4张：深色封底 + 便利贴 ---------- */
-  .back-cover {
-    background: #2c2c2c;
-    background-image:
-      radial-gradient(circle at 30% 40%, rgba(60,60,60,0.5) 0%, transparent 50%),
-      radial-gradient(circle at 70% 60%, rgba(40,40,40,0.5) 0%, transparent 50%);
+  .comment-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #e07a5f, #bc4749);
+    color: white;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 10%;
+    font-size: 12px;
+    font-weight: 600;
+    flex-shrink: 0;
   }
-  .back-cover::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.12'/%3E%3C/svg%3E");
-    pointer-events: none;
+  .comment-author {
+    font-size: calc(var(--w) * 0.022);
+    font-weight: 600;
+    color: #5C4A1A;
+  }
+  .comment-time {
+    font-size: calc(var(--w) * 0.017);
+    color: rgba(92, 74, 26, 0.5);
+    margin-left: auto;
   }
 
-  /* 便利贴 */
-  .sticky-note {
-    position: relative;
-    width: 85%;
-    aspect-ratio: 4 / 5;
-    background: #f5e6a3;
-    background-image:
-      radial-gradient(circle at 20% 20%, rgba(255,255,200,0.4) 0%, transparent 40%),
-      radial-gradient(circle at 80% 80%, rgba(180,160,80,0.15) 0%, transparent 50%);
-    transform: rotate(-3deg);
-    box-shadow:
-      0 20px 40px rgba(0,0,0,0.4),
-      0 5px 15px rgba(0,0,0,0.2);
-    padding: 9% 8%;
-    font-family: 'Ma Shan Zheng', 'KaiTi', '楷体', cursive;
-    color: #3a2e1a;
-    display: flex;
-    flex-direction: column;
+  .comment-body {
+    font-size: calc(var(--w) * 0.025);
     line-height: 1.8;
-    z-index: 2;
+    color: #4A3A10;
+  }
+  .comment-body p {
+    margin-bottom: 3.5%;
+  }
+  .comment-body .highlight {
+    background: #FDE080;
+    font-weight: 600;
+    padding: 1px 3px;
+    border-radius: 2px;
   }
 
-  /* 卷边效果 */
-  .sticky-note::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    right: 0;
-    width: 15%;
-    height: 12%;
-    background: linear-gradient(135deg, transparent 50%, #e8d485 50%, #d4b860 100%);
-    box-shadow: -3px -3px 8px rgba(0,0,0,0.15);
-  }
-
-  /* 胶带 */
-  .tape {
-    position: absolute;
-    top: -3%;
-    left: 50%;
-    transform: translateX(-50%) rotate(2deg);
-    width: 35%;
-    height: 7%;
-    background: rgba(255, 255, 255, 0.25);
-    border-left: 1px solid rgba(255,255,255,0.1);
-    border-right: 1px solid rgba(255,255,255,0.1);
-    z-index: 3;
-  }
-
-  .sticky-title {
-    font-size: calc(var(--w) * 0.03);
-    font-weight: 700;
-    margin-bottom: 5%;
-    opacity: 0.8;
-    letter-spacing: 0.05em;
-  }
-
-  .sticky-body {
-    font-size: calc(var(--w) * 0.028);
-    line-height: 1.85;
-    flex: 1;
-    letter-spacing: 0.02em;
-  }
-  .sticky-body p {
-    margin-bottom: 4%;
-  }
-  .sticky-body .highlight {
-    font-weight: 700;
-    color: #8b0000;
-  }
-
-  .sticky-sign {
-    margin-top: auto;
-    text-align: right;
-    font-size: calc(var(--w) * 0.024);
-    opacity: 0.75;
-    padding-top: 5%;
+  .comment-sign {
+    margin-top: 5%;
+    padding-top: 4%;
+    border-top: 1px dashed rgba(92, 74, 26, 0.15);
+    font-size: calc(var(--w) * 0.02);
+    color: rgba(92, 74, 26, 0.5);
     font-style: italic;
+    text-align: right;
+  }
+
+  /* 底部工具栏暗纹 */
+  .comment-page-footer {
+    padding: 0 7% 5% 7%;
+    display: flex;
+    gap: 10px;
+    font-size: calc(var(--w) * 0.018);
+    color: #444;
+  }
+  .comment-page-footer .action {
+    display: flex;
+    align-items: center;
+    gap: 4px;
   }
 
   /* 响应式 */
@@ -314,83 +382,197 @@
 </head>
 <body>
 
-<!-- 第1张：封面 + 1-2条 -->
-<div class="card manual" style="--w: 480px;">
-  <div class="stamp">
-    <div class="stamp-top">内部</div>
-    <div class="stamp-mid">绝密</div>
-    <div class="stamp-bot">请勿带离工位</div>
-  </div>
-  <div class="manual-content">
-    <div class="manual-title">AI 初创公司<br>员工安全守则</div>
-    <div class="welcome-text">
-      欢迎加入本公司。为确保您顺利度过试用期，并维持正常的精神状态，请严格遵守以下规定：
+<!-- ==================== 第1张 ==================== -->
+<div class="card notion-page" style="--w: 480px;">
+  <div class="notion-toolbar">
+    <div class="notion-toolbar-left">
+      <span class="breadcrumb-icon">📁</span>
+      <span>人力资源部</span>
+      <span>/</span>
+      <span>员工手册</span>
     </div>
-    <div class="rule">
-      <div class="rule-num">第一条</div>
+    <div class="notion-badge">🔒 绝密 · 仅核心团队</div>
+  </div>
+
+  <div class="notion-emoji">🤖</div>
+  <div class="notion-title">AI 初创公司<br>员工安全守则</div>
+  <div class="notion-meta">
+    <span>最后更新于 2 小时前</span>
+    <span class="dot"></span>
+    <span>编辑者：HRBP-Linda</span>
+  </div>
+
+  <div class="notion-intro">
+    欢迎加入本公司。为确保您顺利度过试用期，并维持正常的精神状态，请严格遵守以下规定：
+  </div>
+
+  <div class="rule">
+    <div class="rule-icon">📌</div>
+    <div class="rule-body">
+      <div class="rule-title">第一条 · 弹性工作制</div>
       <div class="rule-text">本公司实行绝对的弹性工作制，不强制打卡。每天只要做完手头任务，您随时可以下班。</div>
     </div>
-    <div class="rule">
-      <div class="rule-num">第二条</div>
+  </div>
+
+  <div class="rule">
+    <div class="rule-icon">⏰</div>
+    <div class="rule-body">
+      <div class="rule-title">第二条 · 下班礼仪</div>
       <div class="rule-text">每天傍晚 18:00 后，请密切留意周围工位的屏幕反光。如果周围同事的键盘仍在响，请绝对不要成为第一个合上电脑起身的人——哪怕您的任务在下午两点就已经做完了。建议打开一份旧 PPT 反复调整字号，直到有人开始收拾背包。</div>
     </div>
   </div>
-  <div class="page-num-left">员工手册 · 人力资源部</div>
-  <div class="page-num">Page 1 / 3</div>
+
+  <div class="notion-footer">
+    <div class="page-info">
+      <span>📄 员工安全手册 v2.3</span>
+    </div>
+    <div class="owner">
+      <div class="owner-avatar">H</div>
+      <span>HRBP 团队</span>
+    </div>
+  </div>
 </div>
 
-<!-- 第2张：3-4条 -->
-<div class="card manual" style="--w: 480px;">
-  <div class="manual-content">
-    <div class="rule">
-      <div class="rule-num">第三条</div>
+<!-- ==================== 第2张 ==================== -->
+<div class="card notion-page" style="--w: 480px;">
+  <div class="notion-toolbar">
+    <div class="notion-toolbar-left">
+      <span class="breadcrumb-icon">📁</span>
+      <span>人力资源部</span>
+      <span>/</span>
+      <span>员工手册</span>
+    </div>
+    <div class="notion-badge">🔒 绝密 · 仅核心团队</div>
+  </div>
+
+  <div class="rule">
+    <div class="rule-icon">⚡</div>
+    <div class="rule-body">
+      <div class="rule-title">第三条 · AI 提效规范</div>
       <div class="rule-text">公司已全面普及 AI 提效，原本需要三天的任务，现在一律规定两小时内交付。如果您发现 AI 生成的结果根本没法用（包括但不限于代码跑不通、方案胡言乱语、数据全是幻觉），请不要向老板反映，也不要在群里质疑工具的能力。请自己熬夜手工改完，并在周报里如实写上："借助 AI，实现个人提效十倍。"</div>
     </div>
-    <div class="rule">
-      <div class="rule-num">第四条</div>
+  </div>
+
+  <div class="rule">
+    <div class="rule-icon">🎯</div>
+    <div class="rule-body">
+      <div class="rule-title">第四条 · 产品演示注意事项</div>
       <div class="rule-text">本公司核心产品为全自动智能体，不存在任何人工干预。在演示时，如果发现响应延迟超过两分钟，且屏幕底部闪过"正在为您转接客服"的字样，请立刻按 F5 刷新，顺便镇定地向投资人解释："这是我们特有的 CoT 慢思考机制。"</div>
     </div>
-    <div class="rule">
-      <div class="rule-num">第五条</div>
+  </div>
+
+  <div class="rule danger">
+    <div class="rule-icon">🚨</div>
+    <div class="rule-body">
+      <div class="rule-title">第五条 · 电梯安全守则</div>
       <div class="rule-text"><span class="warn">切记：本写字楼没有 B1 层。</span>如果您晚上坐电梯下楼时，发现电梯意外停在了 B1，且铁门后有三十个人在通宵敲键盘，不要与他们对视，不要询问工号，他们不是本公司员工。</div>
     </div>
   </div>
-  <div class="page-num-left">员工手册 · 人力资源部</div>
-  <div class="page-num">Page 2 / 3</div>
+
+  <div class="notion-footer">
+    <div class="page-info">
+      <span>📄 员工安全手册 v2.3</span>
+    </div>
+    <div class="owner">
+      <div class="owner-avatar">H</div>
+      <span>HRBP 团队</span>
+    </div>
+  </div>
 </div>
 
-<!-- 第3张：5-7条 -->
-<div class="card manual" style="--w: 480px;">
-  <div class="manual-content">
-    <div class="rule">
-      <div class="rule-num">第六条</div>
+<!-- ==================== 第3张 ==================== -->
+<div class="card notion-page" style="--w: 480px;">
+  <div class="notion-toolbar">
+    <div class="notion-toolbar-left">
+      <span class="breadcrumb-icon">📁</span>
+      <span>人力资源部</span>
+      <span>/</span>
+      <span>员工手册</span>
+    </div>
+    <div class="notion-badge">🔒 绝密 · 仅核心团队</div>
+  </div>
+
+  <div class="rule">
+    <div class="rule-icon">👥</div>
+    <div class="rule-body">
+      <div class="rule-title">第六条 · 团队规模口径</div>
       <div class="rule-text">老板对外讲 PPT 时，会明确提到公司拥有"五十名来自顶尖大厂的资深算法专家"。如果您平时在公司群里点外卖凑满减，发现全公司活人加起来只能凑出四个（含两名大三实习生），请无条件以 PPT 上的数字为准。千万不要试图重新数一遍工位——多出来的那四十六个人，您最好别看见。</div>
     </div>
-    <div class="rule rule-final">
-      <div class="rule-num">补充条款</div>
+  </div>
+
+  <div class="rule final">
+    <div class="rule-icon">⚠️</div>
+    <div class="rule-body">
+      <div class="rule-title">补充条款 · 关于一致性</div>
       <div class="rule-text">第一条与第二条不存在任何矛盾。如果您觉得它们互相矛盾，说明您还不够自驱，尚未理解创业公司的拼搏精神。请重新阅读第三条，并主动留下来加班以消除杂念。</div>
     </div>
   </div>
-  <div class="page-num-left">员工手册 · 人力资源部</div>
-  <div class="page-num">Page 3 / 3</div>
+
+  <div style="margin-top: 5%; padding: 4% 5%; background: #F1F1EF; border-radius: 6px;">
+    <div style="font-size: calc(var(--w) * 0.022); font-weight: 600; color: #37352F; margin-bottom: 2%;">📌 附则</div>
+    <div style="font-size: calc(var(--w) * 0.02); line-height: 1.7; color: #666;">
+      本守则最终解释权归人力资源部所有。<br>
+      如有疑问，请不要提问。<br>
+      祝您工作愉快。
+    </div>
+  </div>
+
+  <div class="notion-footer">
+    <div class="page-info">
+      <span>📄 员工安全手册 v2.3</span>
+    </div>
+    <div class="owner">
+      <div class="owner-avatar">H</div>
+      <span>HRBP 团队</span>
+    </div>
+  </div>
 </div>
 
-<!-- 第4张：深色封底 + 便利贴 -->
-<div class="card back-cover" style="--w: 480px;">
-  <div class="sticky-note">
-    <div class="tape"></div>
-    <div class="sticky-title">【贴在手册最后一页背面】</div>
-    <div class="sticky-body">
-      <p>如果某天上午，你在全员大群里看到"公司即将完成新一轮融资、大家期权马上翻倍"的喜报，同一天下午又收到财务私信"因系统升级，本月工资延迟三天发放"——</p>
-      <p><span class="highlight">不要信大群通知，去信那条私信。</span></p>
-      <p><span class="highlight">别问年终奖，趁门还没锁，能跑的时候快跑。</span></p>
+<!-- ==================== 第4张：深色 + 黄色便利贴评论 ==================== -->
+<div class="card comment-page" style="--w: 480px;">
+  <!-- 暗掉的文档底部 -->
+  <div class="faded-doc">
+    <div style="font-weight: 600; margin-bottom: 10px;">附则</div>
+    <p>本守则最终解释权归人力资源部所有。如有疑问，请不要提问。祝您工作愉快……</p>
+    <p style="margin-top: 15px;">—— 文档正文到此结束 ——</p>
+    <p style="margin-top: 20px; opacity: 0.5;">
+      回复 · 点赞 · 收藏 · 分享
+    </p>
+  </div>
+
+  <!-- 评论区 -->
+  <div class="comment-section">
+    <div class="comment-label">
+      <span class="icon">💬</span>
+      <span>1 条评论</span>
     </div>
-    <div class="sticky-sign">—— 一位目前正在 B1 层<br>敲键盘的前同事</div>
+
+    <div class="comment-card">
+      <div class="comment-header">
+        <div class="comment-avatar">?</div>
+        <div class="comment-author">已离职员工</div>
+        <div class="comment-time">3 天前</div>
+      </div>
+      <div class="comment-body">
+        <p>如果某天上午，你在全员大群里看到"公司即将完成新一轮融资、大家期权马上翻倍"的喜报，同一天下午又收到财务私信"因系统升级，本月工资延迟三天发放"——</p>
+        <p><span class="highlight">不要信大群通知，去信那条私信。</span></p>
+        <p><span class="highlight">别问年终奖，趁门还没锁，能跑的时候快跑。</span></p>
+      </div>
+      <div class="comment-sign">
+        —— 一位目前正在 B1 层敲键盘的前同事
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部暗纹操作栏 -->
+  <div class="comment-page-footer">
+    <div class="action">💬 回复</div>
+    <div class="action">👍 赞</div>
+    <div class="action">⋯ 更多</div>
   </div>
 </div>
 
 <script>
-  // 用 JS 统一设置 --w 变量为每张卡片的实际宽度，确保 vw 计算准确
   function updateWidths() {
     document.querySelectorAll('.card').forEach(card => {
       card.style.setProperty('--w', card.offsetWidth + 'px');
@@ -398,7 +580,6 @@
   }
   window.addEventListener('load', updateWidths);
   window.addEventListener('resize', updateWidths);
-  // 字体加载后再更新一次
   document.fonts && document.fonts.ready.then(updateWidths);
 </script>
 
